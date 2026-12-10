@@ -27,6 +27,7 @@
          alt="Beluga">
 
     <h3>You are X | Beluga brother is O</h3>
+    <P>MINIMUM 3 WIN TO UNLOCK THE STAMP CODE , COPY THAT CODE  AND PAST ON SELECTION DASHBOARD TO COLLECT YOUR STAMPS</P>
 
     <p id="status">Your turn! Good luck!</p>
 
@@ -52,6 +53,14 @@
     </button>
 
     <p id="timer"></p>
+    <p id="winCount">Wins: 0 / 3</p>
+
+<div id="stampPopup" style="display:none;">
+    <h2>YOU UNLOCKED THE SECRET STAMP!</h2>
+    <p>Your secret stamp code:</p>
+    <h1 id="stampCode">769bf9B8NKG72B2j99BSKJ</h1>
+    <button onclick="copyStampCode()">Copy Code</button>
+</div>
 
     <!-- Losing popup -->
     <div id="losePopup" class="popup">
@@ -79,7 +88,6 @@
 
     <script>
 
-
 const cells = document.querySelectorAll(".cell");
 
 const statusText = document.getElementById("status");
@@ -87,10 +95,16 @@ const losePopup = document.getElementById("losePopup");
 const loseSound = document.getElementById("loseSound");
 const timerText = document.getElementById("timer");
 
+const winCountText = document.getElementById("winCount");
+const stampPopup = document.getElementById("stampPopup");
+
+const secretStampCode = "769bf9B8NKG72B2j99BSKJ";
+
 let board = ["", "", "", "", "", "", "", "", ""];
 
 let gameOver = false;
 let belugaThinking = false;
+let playerWins = 0;
 
 let restartTimeout;
 let countdownInterval;
@@ -110,22 +124,17 @@ const winningCombinations = [
     [2, 4, 6]
 ];
 
-
 // CHECK WINNER
 
 function checkWinner(symbol) {
-
     return winningCombinations.some(combination =>
         combination.every(index => board[index] === symbol)
     );
-
 }
-
 
 // PLAYER MOVE
 
 cells.forEach(cell => {
-
     cell.addEventListener("click", () => {
 
         const index = Number(cell.dataset.index);
@@ -134,11 +143,7 @@ cells.forEach(cell => {
             gameOver ||
             belugaThinking ||
             board[index] !== ""
-        ) {
-            return;
-        }
-
-        // Player places X
+        ) return;
 
         board[index] = player;
 
@@ -146,178 +151,139 @@ cells.forEach(cell => {
         cell.disabled = true;
 
         if (checkWinner(player)) {
-
             finishGame("win");
             return;
-
         }
 
         if (board.every(value => value !== "")) {
-
             finishGame("draw");
             return;
-
         }
 
         statusText.textContent = "Beluga is thinking...";
-
         belugaThinking = true;
 
-        moveTimeout = setTimeout(() => {
-
-            belugaMove();
-
-        }, 600);
+        moveTimeout = setTimeout(belugaMove, 600);
 
     });
-
 });
 
-
-// SMART BELUGA AI
+// SMART BUT BEATABLE BELUGA
 
 function belugaMove() {
 
     if (gameOver) return;
 
-    let bestScore = -Infinity;
-    let bestMove = -1;
+    const emptyCells = [];
 
     for (let i = 0; i < 9; i++) {
-
         if (board[i] === "") {
+            emptyCells.push(i);
+        }
+    }
 
-            board[i] = beluga;
+    if (emptyCells.length === 0) return;
 
-            let score = minimax(board, 0, false);
+    let move;
 
-            board[i] = "";
+    // 35% chance Beluga makes a random move
+    // 65% chance Beluga plays strategically
 
-            if (score > bestScore) {
+    if (Math.random() < 0.35) {
 
-                bestScore = score;
-                bestMove = i;
+        move = emptyCells[
+            Math.floor(Math.random() * emptyCells.length)
+        ];
 
+    } else {
+
+        move = findWinningMove(beluga);
+
+        // Try to block player, but not always
+        if (move === null) {
+
+            if (Math.random() < 0.70) {
+                move = findWinningMove(player);
             }
+
+        }
+
+        // Prefer center
+        if (move === null && board[4] === "") {
+            move = 4;
+        }
+
+        // Prefer corners
+        if (move === null) {
+
+            const corners = [0, 2, 6, 8].filter(
+                i => board[i] === ""
+            );
+
+            if (corners.length > 0) {
+                move = corners[
+                    Math.floor(Math.random() * corners.length)
+                ];
+            }
+
+        }
+
+        // Otherwise choose an empty cell
+        if (move === null) {
+
+            move = emptyCells[
+                Math.floor(Math.random() * emptyCells.length)
+            ];
 
         }
 
     }
 
-    if (bestMove === -1) return;
+    board[move] = beluga;
 
-    // Beluga places O
-
-    board[bestMove] = beluga;
-
-    cells[bestMove].textContent = beluga;
-    cells[bestMove].disabled = true;
+    cells[move].textContent = beluga;
+    cells[move].disabled = true;
 
     belugaThinking = false;
 
     if (checkWinner(beluga)) {
-
         finishGame("lose");
         return;
-
     }
 
     if (board.every(value => value !== "")) {
-
         finishGame("draw");
         return;
-
     }
 
     statusText.textContent = "Your turn!";
 
 }
 
+// FIND A WINNING OR BLOCKING MOVE
 
-// MINIMAX THINKING SYSTEM
+function findWinningMove(symbol) {
 
-function minimax(currentBoard, depth, isMaximizing) {
+    for (let i = 0; i < 9; i++) {
 
-    if (checkWinner(beluga)) {
+        if (board[i] === "") {
 
-        return 10 - depth;
+            board[i] = symbol;
 
-    }
+            const won = checkWinner(symbol);
 
-    if (checkWinner(player)) {
+            board[i] = "";
 
-        return depth - 10;
-
-    }
-
-    if (currentBoard.every(value => value !== "")) {
-
-        return 0;
-
-    }
-
-    // Beluga tries to get the highest score
-
-    if (isMaximizing) {
-
-        let bestScore = -Infinity;
-
-        for (let i = 0; i < 9; i++) {
-
-            if (currentBoard[i] === "") {
-
-                currentBoard[i] = beluga;
-
-                let score = minimax(
-                    currentBoard,
-                    depth + 1,
-                    false
-                );
-
-                currentBoard[i] = "";
-
-                bestScore = Math.max(bestScore, score);
-
+            if (won) {
+                return i;
             }
 
         }
 
-        return bestScore;
-
     }
 
-    // Player tries to get the lowest score
-
-    else {
-
-        let bestScore = Infinity;
-
-        for (let i = 0; i < 9; i++) {
-
-            if (currentBoard[i] === "") {
-
-                currentBoard[i] = player;
-
-                let score = minimax(
-                    currentBoard,
-                    depth + 1,
-                    true
-                );
-
-                currentBoard[i] = "";
-
-                bestScore = Math.min(bestScore, score);
-
-            }
-
-        }
-
-        return bestScore;
-
-    }
-
+    return null;
 }
-
 
 // GAME OVER
 
@@ -327,34 +293,50 @@ function finishGame(result) {
     belugaThinking = false;
 
     cells.forEach(cell => {
-
         cell.disabled = true;
-
     });
 
     if (result === "lose") {
 
         statusText.textContent = "Beluga won! You lost!";
 
-        // Show losing popup
-
         losePopup.style.display = "flex";
-
-        // Play your own sound
 
         loseSound.currentTime = 0;
 
         loseSound.play().catch(error => {
-
             console.log("Sound playback blocked:", error);
-
         });
 
     }
 
     else if (result === "win") {
 
-        statusText.textContent = "You defeated Beluga!";
+        playerWins++;
+
+        statusText.textContent = "YOU DEFEATED BELUGA!";
+
+        if (winCountText) {
+            winCountText.textContent =
+                "Wins: " + playerWins + " / 3";
+        }
+
+        if (playerWins >= 3) {
+
+            if (stampPopup) {
+                stampPopup.style.display = "block";
+            }
+
+            statusText.textContent =
+                "YOU UNLOCKED THE SECRET STAMP!";
+
+            clearTimeout(restartTimeout);
+            clearInterval(countdownInterval);
+
+            timerText.textContent = "";
+
+            return;
+        }
 
     }
 
@@ -363,8 +345,6 @@ function finishGame(result) {
         statusText.textContent = "It's a draw!";
 
     }
-
-    // 10-second countdown
 
     let seconds = 10;
 
@@ -379,23 +359,30 @@ function finishGame(result) {
             "Restarting in " + seconds + " seconds...";
 
         if (seconds <= 0) {
-
             clearInterval(countdownInterval);
-
         }
 
     }, 1000);
 
-    // Automatic restart
-
     restartTimeout = setTimeout(() => {
-
         restartGame();
-
     }, 10000);
 
 }
 
+// COPY SECRET CODE
+
+function copyStampCode() {
+
+    navigator.clipboard.writeText(secretStampCode)
+        .then(() => {
+            alert("Secret stamp code copied!");
+        })
+        .catch(() => {
+            alert("Your code is: " + secretStampCode);
+        });
+
+}
 
 // RESTART GAME
 
@@ -411,10 +398,8 @@ function restartGame() {
     belugaThinking = false;
 
     cells.forEach(cell => {
-
         cell.textContent = "";
         cell.disabled = false;
-
     });
 
     losePopup.style.display = "none";
@@ -426,6 +411,17 @@ function restartGame() {
 
     timerText.textContent = "";
 
+    if (winCountText) {
+        winCountText.textContent =
+            "Wins: " + playerWins + " / 3";
+    }
+
+}
+
+// INITIAL DISPLAY
+
+if (winCountText) {
+    winCountText.textContent = "Wins: 0 / 3";
 }
 
 
