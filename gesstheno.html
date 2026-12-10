@@ -4,9 +4,199 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Document</title>
+    <link rel="stylesheet" href="./css/tictic.css">
 </head>
 <body>
-    <h1> comming soon</h1>
+    <h1>gess the number</h1>
+    <h3> guide to play</h3>
+    <p>enter a number between 1 and 100 to guess what number the computer is thinking of is equal to the number you entered.</p>\
+    <P>MINIMUM 2 WIN TO UNLOCK THE STAMP CODE , COPY THAT CODE  AND PAST ON SELECTION DASHBOARD TO COLLECT YOUR STAMPS</P>
+    <input type="number" id="guessInput" placeholder="Enter your guess">
+    <button onclick="checkGuess()">Submit Guess</button>
+    <p id="winCount">Wins: 0 / 2</p>
+
+<div id="stampPopup" style="display:none;">
+    <h2>SECRET STAMP UNLOCKED!</h2>
+    <h3 id="stampCode"></h3>
+    <button onclick="copyStampCode()">Copy Stamp Code</button>
+</div>
+    <script>
     
+let randomNumber = Math.floor(Math.random() * 100) + 1;
+let attempts = 0;
+let wins = 0;
+let gameOver = false;
+
+const maxAttempts = 7;
+const requiredWins = 2;
+
+const secretStampCode = "S82ZKBUYA83JAY83GZV288378";
+
+function checkGuess() {
+
+    if (gameOver) return;
+
+    const input = document.getElementById("guessInput");
+    const guess = Number(input.value);
+
+    if (
+        input.value.trim() === "" ||
+        !Number.isInteger(guess) ||
+        guess < 1 ||
+        guess > 100
+    ) {
+        alert("Enter a valid number between 1 and 100!");
+        return;
+    }
+
+    attempts++;
+
+    const difference = Math.abs(randomNumber - guess);
+
+    // CORRECT GUESS
+    if (guess === randomNumber) {
+
+        wins++;
+        gameOver = true;
+
+        alert(
+            "CORRECT! You guessed " + randomNumber +
+            " in " + attempts + " attempts!"
+        );
+
+        updateWinCounter();
+
+        if (wins >= requiredWins) {
+
+            unlockStamp();
+
+        } else {
+
+            setTimeout(resetGame, 1500);
+
+        }
+
+        return;
+    }
+
+    // HINT SYSTEM
+    let hint = "";
+
+    if (guess < randomNumber) {
+
+        if (difference <= 5) {
+            hint = "NEAR LOW! You're VERY close! Go slightly higher!";
+        }
+        else if (difference <= 15) {
+            hint = "LOW! Getting close! Try higher!";
+        }
+        else {
+            hint = "TOO LOW! Go higher!";
+        }
+
+    } else {
+
+        if (difference <= 5) {
+            hint = "NEAR HIGH! You're VERY close! Go slightly lower!";
+        }
+        else if (difference <= 15) {
+            hint = "HIGH! Getting close! Try lower!";
+        }
+        else {
+            hint = "TOO HIGH! Go lower!";
+        }
+
+    }
+
+    const remaining = maxAttempts - attempts;
+
+    if (attempts >= maxAttempts) {
+
+        gameOver = true;
+
+        alert(
+            "GAME OVER! You ran out of attempts.\n" +
+            "The correct number was " + randomNumber
+        );
+
+        setTimeout(resetGame, 1500);
+
+    } else {
+
+        alert(
+            hint +
+            "\n\nAttempts: " + attempts + "/" + maxAttempts +
+            "\nRemaining: " + remaining
+        );
+
+    }
+
+}
+
+// UPDATE WIN COUNTER
+
+function updateWinCounter() {
+
+    const counter = document.getElementById("winCount");
+
+    if (counter) {
+        counter.textContent = "Wins: " + wins + " / " + requiredWins;
+    }
+
+}
+
+// UNLOCK SECRET STAMP
+
+function unlockStamp() {
+
+    const popup = document.getElementById("stampPopup");
+    const code = document.getElementById("stampCode");
+
+    if (popup) {
+        popup.style.display = "block";
+    }
+
+    if (code) {
+        code.textContent = secretStampCode;
+    }
+
+    alert("CONGRATULATIONS! YOU UNLOCKED THE SECRET STAMP!");
+
+}
+
+// COPY SECRET CODE
+
+function copyStampCode() {
+
+    navigator.clipboard.writeText(secretStampCode)
+        .then(() => alert("Stamp code copied!"))
+        .catch(() => alert("Your code: " + secretStampCode));
+
+}
+
+// RESET GAME
+
+function resetGame() {
+
+    randomNumber = Math.floor(Math.random() * 100) + 1;
+
+    attempts = 0;
+    gameOver = false;
+
+    document.getElementById("guessInput").value = "";
+
+    const status = document.getElementById("status");
+
+    if (status) {
+        status.textContent = "New number generated! Start guessing!";
+    }
+
+}
+
+// INITIALIZE
+
+updateWinCounter();
+
+    </script>
 </body>
 </html>
