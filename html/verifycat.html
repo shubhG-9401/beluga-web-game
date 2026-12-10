@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        
+@import url('https://fonts.googleapis.com/css2?family=Comic+Neue:wght@400;700&family=Fredoka:wght@400;600;700&display=swap');
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    padding: 30px 15px;
+    text-align: center;
+    font-family: 'Comic Neue', cursive;
+    background: #fff4b8;
+    color: #49352a;
+}
+
+/* Goofy heading */
+h1 {
+    font-family: 'Fredoka', cursive;
+    font-size: clamp(30px, 5vw, 48px);
+    color: #ff5c8a;
+    text-shadow: 3px 3px #ffcf56;
+    transform: rotate(-2deg);
+    margin-bottom: 35px;
+}
+
+/* Suspicious cat heading */
+h2 {
+    display: inline-block;
+    background: #b8f3d2;
+    color: #483b6b;
+    padding: 12px 22px;
+    border: 3px dashed #483b6b;
+    border-radius: 25px;
+    font-size: 23px;
+    transform: rotate(1deg);
+}
+
+/* Cat pictures */
+img {
+    width: min(90%, 420px);
+    height: 260px;
+    object-fit: contain;
+    background: white;
+    padding: 12px;
+    border: 5px solid #ff9eac;
+    border-radius: 20px;
+    margin: 15px;
+    box-shadow: 6px 7px 0px #49352a;
+    transition: 0.3s;
+}
+
+img:hover {
+    transform: rotate(5deg) scale(1.05);
+}
+
+/* OR text */
+body {
+    line-height: 1.6;
+}
+
+/* File upload */
+input[type="file"] {
+    display: block;
+    margin: 20px auto;
+    padding: 15px;
+    max-width: 95%;
+    background: white;
+    border: 3px dashed #ff9eac;
+    border-radius: 15px;
+    font-family: inherit;
+    cursor: pointer;
+}
+
+/* Silly button */
+.button {
+    background: #ffcf56;
+    color: #49352a;
+    border: 3px solid #49352a;
+    border-radius: 50px;
+    padding: 15px 30px;
+    font-family: 'Fredoka', cursive;
+    font-size: 20px;
+    font-weight: bold;
+    box-shadow: 5px 5px 0 #49352a;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.button:hover {
+    background: #ff8fab;
+    transform: translate(-3px, -3px) rotate(-3deg);
+    box-shadow: 8px 8px 0 #49352a;
+}
+
+.button:active {
+    transform: translate(3px, 3px);
+    box-shadow: 1px 1px 0 #49352a;
+}
+
+@media (max-width: 600px) {
+    img {
+        height: auto;
+    }
+
+    h2 {
+        font-size: 19px;
+    }
+}
+
+    </style>
+</head>
+<body>
+    <h1> but... i have a suss on you </h1>
+    <h2> you are not a cat </h2>
+    <h3> give me your id</h3>
+    <img src="../pictures/Screenshot 2026-11-19 194006.png"> OR <img src="../pictures/Screenshot 2026-12-07 231751.png">
+
+    
+   <input type="file" placeholder="enter your id" id="idinput">
+  <button class="button" onclick="check()">click to enter </button>
+  <script>
+    function check() {
+        var idInput = document.getElementById("idinput");
+        if (idInput.files.length > 0) {
+          window.location.href = "./gameselet.html";
+        } else {
+            alert("You must provide your ID to enter the game.");
+        }
+    }
+  </script>
+</body>
+</html>

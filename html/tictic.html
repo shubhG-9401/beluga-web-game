@@ -1,0 +1,435 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Tic Tac Toe with Beluga brother </title>
+
+    <link rel="stylesheet" href="../css/tictic.css">
+
+    <link href="https://fonts.googleapis.com/css2?family=Comic+Neue:wght@400;700&family=Fredoka:wght@400;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+    <h1>Play Tic Tac Toe with Beluga brother</h1>
+
+    <h2>Can you defeat the mighty Beluga?</h2>
+
+    <br>
+
+    <!-- Beluga picture -->
+    <img src="../pictures/Screenshot 2026-09-27 210102.png"
+         class="beluga"
+         alt="Beluga">
+
+    <h3>You are X | Beluga brother is O</h3>
+
+    <p id="status">Your turn! Good luck!</p>
+
+    <!-- Game board -->
+    <div class="board">
+
+        <button class="cell" data-index="0"></button>
+        <button class="cell" data-index="1"></button>
+        <button class="cell" data-index="2"></button>
+
+        <button class="cell" data-index="3"></button>
+        <button class="cell" data-index="4"></button>
+        <button class="cell" data-index="5"></button>
+
+        <button class="cell" data-index="6"></button>
+        <button class="cell" data-index="7"></button>
+        <button class="cell" data-index="8"></button>
+
+    </div>
+
+    <button class="restart" onclick="restartGame()">
+        Restart Game
+    </button>
+
+    <p id="timer"></p>
+
+    <!-- Losing popup -->
+    <div id="losePopup" class="popup">
+
+        <div class="popup-content">
+
+            <h2>You Lost!</h2>
+
+            <img src="../pictures/Screenshot 2026-11-27 161657.png"
+                 alt="Losing picture"
+                 class="lose-image">
+
+            <h3>FAAAAAAA!</h3>
+
+            <p>Beluga defeated you!</p>
+
+            <p>Restarting in 10 seconds...</p>
+
+        </div>
+
+    </div>
+
+    <!-- Your own losing sound -->
+    <audio id="loseSound" src="../pictures/faaah.mp3"></audio>
+
+    <script>
+
+
+const cells = document.querySelectorAll(".cell");
+
+const statusText = document.getElementById("status");
+const losePopup = document.getElementById("losePopup");
+const loseSound = document.getElementById("loseSound");
+const timerText = document.getElementById("timer");
+
+let board = ["", "", "", "", "", "", "", "", ""];
+
+let gameOver = false;
+let belugaThinking = false;
+
+let restartTimeout;
+let countdownInterval;
+let moveTimeout;
+
+const player = "X";
+const beluga = "O";
+
+const winningCombinations = [
+    [0, 1, 2],
+    [3, 4, 5],
+    [6, 7, 8],
+    [0, 3, 6],
+    [1, 4, 7],
+    [2, 5, 8],
+    [0, 4, 8],
+    [2, 4, 6]
+];
+
+
+// CHECK WINNER
+
+function checkWinner(symbol) {
+
+    return winningCombinations.some(combination =>
+        combination.every(index => board[index] === symbol)
+    );
+
+}
+
+
+// PLAYER MOVE
+
+cells.forEach(cell => {
+
+    cell.addEventListener("click", () => {
+
+        const index = Number(cell.dataset.index);
+
+        if (
+            gameOver ||
+            belugaThinking ||
+            board[index] !== ""
+        ) {
+            return;
+        }
+
+        // Player places X
+
+        board[index] = player;
+
+        cell.textContent = player;
+        cell.disabled = true;
+
+        if (checkWinner(player)) {
+
+            finishGame("win");
+            return;
+
+        }
+
+        if (board.every(value => value !== "")) {
+
+            finishGame("draw");
+            return;
+
+        }
+
+        statusText.textContent = "Beluga is thinking...";
+
+        belugaThinking = true;
+
+        moveTimeout = setTimeout(() => {
+
+            belugaMove();
+
+        }, 600);
+
+    });
+
+});
+
+
+// SMART BELUGA AI
+
+function belugaMove() {
+
+    if (gameOver) return;
+
+    let bestScore = -Infinity;
+    let bestMove = -1;
+
+    for (let i = 0; i < 9; i++) {
+
+        if (board[i] === "") {
+
+            board[i] = beluga;
+
+            let score = minimax(board, 0, false);
+
+            board[i] = "";
+
+            if (score > bestScore) {
+
+                bestScore = score;
+                bestMove = i;
+
+            }
+
+        }
+
+    }
+
+    if (bestMove === -1) return;
+
+    // Beluga places O
+
+    board[bestMove] = beluga;
+
+    cells[bestMove].textContent = beluga;
+    cells[bestMove].disabled = true;
+
+    belugaThinking = false;
+
+    if (checkWinner(beluga)) {
+
+        finishGame("lose");
+        return;
+
+    }
+
+    if (board.every(value => value !== "")) {
+
+        finishGame("draw");
+        return;
+
+    }
+
+    statusText.textContent = "Your turn!";
+
+}
+
+
+// MINIMAX THINKING SYSTEM
+
+function minimax(currentBoard, depth, isMaximizing) {
+
+    if (checkWinner(beluga)) {
+
+        return 10 - depth;
+
+    }
+
+    if (checkWinner(player)) {
+
+        return depth - 10;
+
+    }
+
+    if (currentBoard.every(value => value !== "")) {
+
+        return 0;
+
+    }
+
+    // Beluga tries to get the highest score
+
+    if (isMaximizing) {
+
+        let bestScore = -Infinity;
+
+        for (let i = 0; i < 9; i++) {
+
+            if (currentBoard[i] === "") {
+
+                currentBoard[i] = beluga;
+
+                let score = minimax(
+                    currentBoard,
+                    depth + 1,
+                    false
+                );
+
+                currentBoard[i] = "";
+
+                bestScore = Math.max(bestScore, score);
+
+            }
+
+        }
+
+        return bestScore;
+
+    }
+
+    // Player tries to get the lowest score
+
+    else {
+
+        let bestScore = Infinity;
+
+        for (let i = 0; i < 9; i++) {
+
+            if (currentBoard[i] === "") {
+
+                currentBoard[i] = player;
+
+                let score = minimax(
+                    currentBoard,
+                    depth + 1,
+                    true
+                );
+
+                currentBoard[i] = "";
+
+                bestScore = Math.min(bestScore, score);
+
+            }
+
+        }
+
+        return bestScore;
+
+    }
+
+}
+
+
+// GAME OVER
+
+function finishGame(result) {
+
+    gameOver = true;
+    belugaThinking = false;
+
+    cells.forEach(cell => {
+
+        cell.disabled = true;
+
+    });
+
+    if (result === "lose") {
+
+        statusText.textContent = "Beluga won! You lost!";
+
+        // Show losing popup
+
+        losePopup.style.display = "flex";
+
+        // Play your own sound
+
+        loseSound.currentTime = 0;
+
+        loseSound.play().catch(error => {
+
+            console.log("Sound playback blocked:", error);
+
+        });
+
+    }
+
+    else if (result === "win") {
+
+        statusText.textContent = "You defeated Beluga!";
+
+    }
+
+    else {
+
+        statusText.textContent = "It's a draw!";
+
+    }
+
+    // 10-second countdown
+
+    let seconds = 10;
+
+    timerText.textContent =
+        "Restarting in " + seconds + " seconds...";
+
+    countdownInterval = setInterval(() => {
+
+        seconds--;
+
+        timerText.textContent =
+            "Restarting in " + seconds + " seconds...";
+
+        if (seconds <= 0) {
+
+            clearInterval(countdownInterval);
+
+        }
+
+    }, 1000);
+
+    // Automatic restart
+
+    restartTimeout = setTimeout(() => {
+
+        restartGame();
+
+    }, 10000);
+
+}
+
+
+// RESTART GAME
+
+function restartGame() {
+
+    clearTimeout(restartTimeout);
+    clearInterval(countdownInterval);
+    clearTimeout(moveTimeout);
+
+    board = ["", "", "", "", "", "", "", "", ""];
+
+    gameOver = false;
+    belugaThinking = false;
+
+    cells.forEach(cell => {
+
+        cell.textContent = "";
+        cell.disabled = false;
+
+    });
+
+    losePopup.style.display = "none";
+
+    loseSound.pause();
+    loseSound.currentTime = 0;
+
+    statusText.textContent = "Your turn! Good luck!";
+
+    timerText.textContent = "";
+
+}
+
+
+    </script>
+
+</body>
+</html>

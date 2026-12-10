@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="../css/catonly.css">
+</head>
+<body>
+     <h1>only CAT are allowed to my game </h1>
+     <input type="checkbox" id="checkbox" mandatory>are you sure you are a cat
+    <button class="button" onclick="check()">click to enter </button>
+        <span class="ball"></span>
+<div id="container">
+    	<a href="https://www.facebook.com/groups/ElzeroWebSchool/" target="_blank"><img src="../pictures/Screenshot 2026-09-27 193203.png" alt="Omar"> </a>
+<div class="box-text">
+   <h1>Are you a cat </h1>
+   <p>if you are a cat you can play my game</p>
+
+</div>
+</div>
+<script>
+    function check() {
+        var checkbox = document.getElementById("checkbox");
+        if (checkbox.checked) {
+          window.location.href = "./verifycat.html";
+        } else {
+            alert("You must confirm that you are a cat to enter the game.");
+        }
+    }   
+  
+
+</script>
+</body>
+</html>

@@ -1,0 +1,107 @@
+
+/* General styling */
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    padding: 40px 15px;
+    text-align: center;
+    font-family: 'Comic Neue', cursive;
+    background: #fff4b8;
+    color: #49352a;
+    line-height: 1.6;
+}
+
+/* Main heading */
+h2 {
+    display: inline-block;
+    font-family: 'Fredoka', cursive;
+    font-size: 35px;
+    color: #ff5c8a;
+    background: #b8f3d2;
+    padding: 12px 30px;
+    border: 3px dashed #483b6b;
+    border-radius: 25px;
+    text-shadow: 2px 2px #ffcf56;
+    transform: rotate(-2deg);
+}
+
+/* Game names */
+h3 {
+    font-size: 25px;
+    color: #483b6b;
+    margin-top: 35px;
+    margin-bottom: 15px;
+    text-shadow: 2px 2px #ffcf56;
+}
+
+/* Game buttons */
+.button {
+    display: inline-block;
+    background: #ffcf56;
+    color: #49352a;
+    border: 3px solid #49352a;
+    border-radius: 50px;
+    padding: 12px 35px;
+    font-family: 'Fredoka', cursive;
+    font-size: 20px;
+    font-weight: bold;
+    text-decoration: none;
+    box-shadow: 5px 5px 0 #49352a;
+    transition: 0.2s;
+}
+
+/* Button hover */
+.button:hover {
+    background: #ff8fab;
+    color: white;
+    transform: translate(-3px, -3px) rotate(-3deg);
+    box-shadow: 8px 8px 0 #49352a;
+}
+
+/* Button click */
+.button:active {
+    transform: translate(3px, 3px);
+    box-shadow: 1px 1px 0 #49352a;
+}
+
+/* Coming soon */
+h1 {
+    display: inline-block;
+    margin-top: 65px;
+    padding: 15px 25px;
+    font-family: 'Fredoka', cursive;
+    font-size: 28px;
+    color: #ff5c8a;
+    background: #b8f3d2;
+    border: 3px dotted #483b6b;
+    border-radius: 20px;
+    transform: rotate(2deg);
+    text-shadow: 2px 2px #ffcf56;
+}
+
+/* Mobile support */
+@media (max-width: 600px) {
+    h2 {
+        font-size: 28px;
+    }
+
+    h3 {
+        font-size: 22px;
+    }
+
+    h1 {
+        font-size: 23px;
+    }
+
+    .button {
+        font-size: 18px;
+    }
+}
+h1 {
+    display: block;
+    width: fit-content;
+    margin: 65px auto 0;
+}
