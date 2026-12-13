@@ -1,0 +1,470 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Beluga Stamp Card</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Comic+Neue:wght@400;700&family=Fredoka:wght@400;600;700&display=swap');
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    padding: 25px 12px;
+    background: #fff4b8;
+    color: #49352a;
+    font-family: 'Comic Neue', cursive;
+    text-align: center;
+}
+
+h1 {
+    display: inline-block;
+    background: #b8f3d2;
+    color: #ff5c8a;
+    font-family: 'Fredoka', cursive;
+    font-size: 28px;
+    text-shadow: 2px 2px #ffcf56;
+    border: 3px dashed #483b6b;
+    border-radius: 20px;
+    padding: 15px 20px;
+    transform: rotate(-2deg);
+}
+
+h2 {
+    color: #483b6b;
+    text-shadow: 1px 2px #ffcf56;
+    font-size: 22px;
+    margin: 5px;
+}
+
+.button {
+    display: inline-block;
+    background: #ffcf56;
+    color: #49352a;
+    border: 2px solid #49352a;
+    border-radius: 50px;
+    padding: 10px 20px;
+    font-family: 'Comic Neue', cursive;
+    font-size: 17px;
+    font-weight: bold;
+    box-shadow: 4px 4px #49352a;
+    cursor: pointer;
+    text-decoration: none;
+    transition: 0.2s;
+    margin: 5px;
+}
+
+.button:hover {
+    background: #ff8fab;
+    transform: translate(-2px, -2px) rotate(-3deg);
+    box-shadow: 6px 6px #49352a;
+}
+
+.button:active {
+    transform: translate(3px, 3px);
+    box-shadow: none;
+}
+
+.card {
+    display: none;
+    width: 100%;
+    max-width: 340px;
+    margin: 20px auto;
+    background: #fffdf4;
+    border: 3px solid #49352a;
+    border-radius: 20px;
+    padding: 15px;
+    box-shadow: 6px 6px #49352a;
+}
+
+.stamps {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 8px;
+    margin: 18px 0;
+}
+
+.stamp {
+    aspect-ratio: 1;
+    background: #fff4b8;
+    border: 2px dashed #483b6b;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    font-size: 20px;
+    font-weight: bold;
+    color: #483b6b;
+    overflow: hidden;
+}
+
+.stamp img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 50%;
+}
+
+.stamp.done {
+    background: #b8f3d2;
+    border: 3px solid #25894f;
+    transform: rotate(-8deg);
+}
+
+input {
+    width: 100%;
+    padding: 11px 6px;
+    background: white;
+    border: 2px dashed #483b6b;
+    border-radius: 10px;
+    font-family: monospace;
+    font-size: 12px;
+    text-align: center;
+    outline: none;
+}
+
+input:focus {
+    border-color: #ff5c8a;
+}
+
+#count {
+    font-weight: bold;
+    font-size: 15px;
+}
+
+#msg {
+    min-height: 32px;
+    font-size: 14px;
+    font-weight: bold;
+    color: #483b6b;
+}
+
+.progress {
+    height: 10px;
+    background: #eee;
+    border: 1px solid #49352a;
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+#bar {
+    width: 0%;
+    height: 100%;
+    background: #89d9ae;
+    transition: 0.4s;
+}
+
+#reward {
+    display: none;
+    background: #b8f3d2;
+    border: 2px dashed #483b6b;
+    border-radius: 12px;
+    padding: 12px;
+    margin: 12px 0;
+}
+
+footer {
+    font-size: 11px;
+    color: #857568;
+}
+
+.reset {
+    border: none;
+    background: none;
+    color: #857568;
+    font-family: inherit;
+    text-decoration: underline;
+    cursor: pointer;
+    margin-top: 12px;
+}
+
+</style>
+</head>
+
+<body>
+
+<h1>Beluga Stamp Department</h1>
+
+<div id="start">
+
+    <h3>Get your totally legal stamp card.</h3>
+
+    <p>Collect 10 stamps and win absolutely nothing.</p>
+
+    <button class="button" onclick="fun()">
+        Generate Stamp Card
+    </button>
+
+    <p>
+        <small>Printing charges: Rs. 0</small>
+    </p>
+
+    <small>Terms and conditions do not exist.</small>
+
+</div>
+
+<div class="card" id="card">
+
+    <h2>Certified Cat Card</h2>
+
+    <small>Issued by the Government of Meow</small>
+
+    <p id="count">0/10 stamps collected</p>
+
+    <div class="progress">
+        <div id="bar"></div>
+    </div>
+
+    <div class="stamps" id="stamps"></div>
+
+    <p>Enter your suspicious secret code.</p>
+
+    <input
+        type="text"
+        id="code"
+        placeholder="Paste secret code here"
+        autocomplete="off"
+        spellcheck="false"
+    >
+
+    <button class="button" onclick="unlock()">
+        Stamp it!
+    </button>
+
+    <p id="msg">Beluga is watching your progress.</p>
+
+    <div id="reward">
+
+        <h2>Congratulations!</h2>
+
+        <p>You won absolutely nothing.</p>
+
+        <p>Prize value: Rs. 0.00</p>
+
+        <p>Delivery date: Never</p>
+
+        <p>Your certificate has been eaten by Beluga.</p>
+
+    </div>
+
+    <a class="button" href="./gameselet.html">
+        Back to Games
+    </a>
+
+    <footer>
+        Valid until yesterday.<br>
+        Not approved by any government.
+    </footer>
+
+    <button class="reset" onclick="reset()">
+        Eat my stamp card
+    </button>
+
+</div>
+
+<audio id="s" src="../pictures/stamp.mp3" preload="auto"></audio>
+
+<script>
+
+// SECRET STAMP CODES
+
+const c = [
+    "S82ZKBUYA83JAY83GZV288378",
+    "K92BX7MQA84NZ61YH38P572W",
+    "T73VJX92KA86MZ41QB95R218",
+    "P84NZ61WX29BY73KA82Q561M",
+    "H38QZA72MP91VX63JB84K257",
+    "W62MK83YQ19BZ75NX48A326P",
+    "R91XB47KA82VZ63MQ75J291N",
+    "Z57PA92MX38QK61BY84V273H",
+    "M83YQ61ZX29KA75VP92B418J",
+    "B99LUGA83X72CAT91MZ6482Q"
+];
+
+// ADD YOUR BELUGA PICTURE HERE
+
+const img = "../pictures/beluga.png";
+
+// FUNNY MESSAGES
+
+const m = [
+    "Your cat license has been approved.",
+    "Wow. You know how to copy and paste.",
+    "Your salary increased by Rs. 0.",
+    "Beluga is mildly impressed.",
+    "Please do not eat this stamp.",
+    "Your brain is currently buffering.",
+    "Certified by absolutely nobody.",
+    "You are now a professional stamp collector.",
+    "One step closer to absolutely nothing.",
+    "The cat government approves this."
+];
+
+// WRONG CODE MESSAGES
+
+const w = [
+    "Wrong code. Suspicious human detected.",
+    "Access denied by a random cat.",
+    "That code does not exist in this universe.",
+    "Beluga says no.",
+    "Error 404: Correct code not found.",
+    "Nice try, Mr. Hacker."
+];
+
+// LOAD SAVED STAMPS
+
+let a = JSON.parse(
+    localStorage.getItem("bs") || "[]"
+);
+
+// GENERATE STAMP CARD
+
+function fun() {
+
+    document.getElementById("start").style.display = "none";
+
+    document.getElementById("card").style.display = "block";
+
+    localStorage.setItem("bc", "1");
+
+    draw();
+}
+
+// DISPLAY STAMPS
+
+function draw() {
+
+    let b = document.getElementById("stamps");
+
+    b.innerHTML = "";
+
+    for (let i = 0; i < 10; i++) {
+
+        b.innerHTML += `
+            <div class="stamp ${a.includes(i) ? "done" : ""}"
+                 title="Stamp ${i + 1}">
+
+                ${a.includes(i)
+                    ? `<img src="${img}" alt="Beluga">`
+                    : i + 1}
+
+            </div>
+        `;
+    }
+
+    document.getElementById("count").textContent =
+        a.length + "/10 stamps collected";
+
+    document.getElementById("bar").style.width =
+        a.length * 10 + "%";
+
+    document.getElementById("reward").style.display =
+        a.length === 10 ? "block" : "none";
+}
+
+// UNLOCK SECRET STAMP
+
+function unlock() {
+
+    let v = document.getElementById("code");
+
+    let t = document.getElementById("msg");
+
+    let i = c.indexOf(v.value.trim().toUpperCase());
+
+    if (v.value.trim() === "") {
+
+        t.textContent = "At least type something.";
+
+        return;
+    }
+
+    if (i === -1) {
+
+        t.textContent = w[Math.floor(Math.random() * w.length)];
+
+        t.style.color = "#b33a3a";
+
+    }
+
+    else if (a.includes(i)) {
+
+        t.textContent = "Already collected. Stop being greedy.";
+
+        t.style.color = "#b33a3a";
+
+    }
+
+    else {
+
+        a.push(i);
+
+        localStorage.setItem("bs", JSON.stringify(a));
+
+        t.textContent = m[i];
+
+        t.style.color = "#25894f";
+
+        let s = document.getElementById("s");
+
+        s.currentTime = 0;
+
+        s.play().catch(() => {});
+
+        draw();
+
+        if (a.length === 10) {
+
+            t.textContent = "Your mission to achieve nothing is complete.";
+
+        }
+    }
+
+    v.value = "";
+
+    v.focus();
+}
+
+// RESET STAMP CARD
+
+function reset() {
+
+    if (confirm("Are you sure you want to destroy your cat career?")) {
+
+        localStorage.removeItem("bs");
+
+        localStorage.removeItem("bc");
+
+        location.reload();
+
+    }
+}
+
+// ENTER KEY SUPPORT
+
+document.getElementById("code").addEventListener("keydown", e => {
+
+    if (e.key === "Enter") {
+
+        unlock();
+
+    }
+
+});
+
+// RESTORE CARD AFTER REFRESH
+
+if (localStorage.getItem("bc") === "1") {
+
+    fun();
+
+}
+
+</script>
+
+</body>
+</html>

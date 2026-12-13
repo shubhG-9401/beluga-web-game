@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Comic+Neue:wght@400;700&family=Fredoka:wght@400;600;700&display=swap');
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    padding: 30px 15px;
+    background: #fff4b8;
+    color: #49352a;
+    font-family: 'Comic Neue', cursive;
+    text-align: center;
+}
+
+h2 {
+    display: inline-block;
+    background: #b8f3d2;
+    color: #483b6b;
+    border: 3px dashed #483b6b;
+    border-radius: 20px;
+    padding: 12px 25px;
+    font-family: 'Fredoka', cursive;
+    transform: rotate(-2deg);
+}
+
+h3 {
+    color: #ff5c8a;
+    text-shadow: 2px 2px #ffcf56;
+    max-width: 650px;
+    margin: 20px auto;
+}
+
+#input {
+    display: block;
+    width: min(90%, 350px);
+    padding: 15px;
+    margin: 25px auto;
+    background: #fffdf4;
+    border: 3px dashed #ff9eac;
+    border-radius: 15px;
+    font-family: inherit;
+    font-size: 18px;
+    text-align: center;
+    box-shadow: 4px 4px #49352a;
+    outline: none;
+}
+
+#input:focus {
+    border-color: #483b6b;
+}
+
+button {
+    background: #ffcf56;
+    color: #49352a;
+    border: 3px solid #49352a;
+    border-radius: 30px;
+    padding: 10px 25px;
+    font-family: inherit;
+    font-size: 18px;
+    font-weight: bold;
+    box-shadow: 4px 4px #49352a;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+button:hover {
+    background: #ff8fab;
+    transform: rotate(-3deg);
+}
+
+button:active {
+    transform: translate(3px, 3px);
+    box-shadow: none;
+}
+
+#hidden {
+    display: none;
+    max-width: 340px;
+    margin: 25px auto;
+    padding: 15px;
+    background: #b8f3d2;
+    border: 3px dashed #483b6b;
+    border-radius: 18px;
+    box-shadow: 5px 5px #49352a;
+    animation: pop 0.4s ease;
+}
+
+#hidden p {
+    background: white;
+    padding: 12px;
+    border: 2px dashed #49352a;
+    border-radius: 10px;
+    font-family: monospace;
+    font-size: 13px;
+    overflow-wrap: anywhere;
+    user-select: all;
+}
+
+@keyframes pop {
+    0% {
+        transform: scale(0.5) rotate(-10deg);
+    }
+    70% {
+        transform: scale(1.1) rotate(5deg);
+    }
+    100% {
+        transform: scale(1);
+    }
+}
+</style>
+
+    </style>
+</head>
+<body>
+ <H2> TYPE AYTHING HERE</H2>
+ <H3> IN THIS LEVEL YOU NEED TO ENTER ANYTHING , IF YOU TYPE 300 WORDS YOU'LL GET A SECRET STAMP </H3>
+ <input type="text" id="input" placeholder="Enter something...">
+ SUBMIT <button onclick="checkInput()">Submit</button>
+   <div id="hidden">
+<h3> here is your  secret stamp code </h3>
+  <p>M83YQ61ZX29KA75VP92B418J</p>
+  <audio id="losesound" src="./pictures/bye-bye-mewing_fMVssQz.mp3" preload="auto"></audio>
+    </div>
+<script>
+    function checkInput(){
+        let i=document.getElementById("input").value;
+        let h =document.getElementById("hidden");
+        let s = document.getElementById("losesound");
+        if(i===""){
+            h.style.display="block";
+                    s.currentTime = 0;
+            s.play().catch(console.error);
+        }
+        else {
+
+        h.style.display = "none";
+
+        alert("UNDER 300 WPM! Even Beluga types faster than you.");
+
+    }
+
+    }
+</script>
+</body>
+</html>

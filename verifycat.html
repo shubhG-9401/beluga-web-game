@@ -123,16 +123,16 @@ input[type="file"] {
     <h3> give me your id</h3>
     <img src="../pictures/Screenshot 2026-11-19 194006.png"> OR <img src="../pictures/Screenshot 2026-12-07 231751.png">
 
-    
+    <audio id="losesound" src="../pictures/sus-violin.mp3" autoplay></audio>
    <input type="file" placeholder="enter your id" id="idinput">
   <button class="button" onclick="check()">click to enter </button>
   <script>
     function check() {
-        var idInput = document.getElementById("idinput");
-        if (idInput.files.length > 0) {
-          window.location.href = "./gameselet.html";
+        var input = document.getElementById("idinput");
+        if (input.files.length > 0) {
+            window.location.href = "./gameselet.html";
         } else {
-            alert("You must provide your ID to enter the game.");
+            alert("You must give a proof that you are a cat.");
         }
     }
   </script>
