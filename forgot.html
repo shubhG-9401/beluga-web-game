@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Comic+Neue:wght@400;700&family=Fredoka:wght@400;600;700&display=swap');
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    padding: 25px 15px;
+    min-height: 100vh;
+    background: #fff4b8;
+    color: #49352a;
+    font-family: 'Comic Neue', cursive;
+    text-align: center;
+}
+
+h2:first-of-type {
+    display: inline-block;
+    background: #b8f3d2;
+    color: #ff5c8a;
+    border: 3px dashed #483b6b;
+    border-radius: 20px;
+    padding: 15px 25px;
+    font-family: 'Fredoka', cursive;
+    text-shadow: 2px 2px #ffcf56;
+    transform: rotate(-2deg);
+}
+
+h2:nth-of-type(2) {
+    max-width: 650px;
+    margin: 20px auto;
+    font-size: 20px;
+    color: #483b6b;
+}
+
+.button {
+    display: inline-block;
+    background: #ffcf56;
+    color: #49352a;
+    border: 3px solid #49352a;
+    border-radius: 30px;
+    padding: 12px 25px;
+    font-size: 18px;
+    font-weight: bold;
+    box-shadow: 4px 4px #49352a;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.button:hover {
+    background: #ff8fab;
+    transform: rotate(-3deg);
+}
+
+.button:active {
+    transform: translate(3px, 3px);
+    box-shadow: none;
+}
+
+/* Invisible secret switch */
+body > .button {
+    position: fixed;
+    width: 85px;
+    height: 85px;
+    padding: 0;
+    opacity: 0;
+    z-index: 10;
+}
+
+/* Tiny hint when the mouse finds the switch */
+body > .button:hover {
+    opacity: 0.15;
+    background: #ff5c8a;
+}
+
+/* Hidden submit button */
+#hidden {
+    display: none;
+    margin: 30px auto;
+    animation: pop 0.4s ease;
+}
+
+/* Secret stamp code */
+#hidden2 {
+    display: none;
+    max-width: 340px;
+    margin: 25px auto;
+    padding: 15px;
+    background: #b8f3d2;
+    border: 3px dashed #483b6b;
+    border-radius: 18px;
+    box-shadow: 5px 5px #49352a;
+    animation: pop 0.4s ease;
+}
+
+#hidden2 h3 {
+    color: #ff5c8a;
+    text-shadow: 2px 2px #ffcf56;
+}
+
+#hidden2 p {
+    background: white;
+    border: 2px dashed #49352a;
+    border-radius: 10px;
+    padding: 12px;
+    font-family: monospace;
+    font-size: 13px;
+    overflow-wrap: anywhere;
+    user-select: all;
+}
+
+#msg {
+    margin: 20px;
+    color: #483b6b;
+    font-weight: bold;
+}
+
+@keyframes pop {
+    0% {
+        transform: scale(0.4) rotate(-10deg);
+    }
+
+    70% {
+        transform: scale(1.1) rotate(4deg);
+    }
+
+    100% {
+        transform: scale(1);
+    }
+}
+</style>
+
+</head>
+<body>
+    <h2>Forgotten Game</h2>
+<h2> i forgot to switch on the sumit button , find swich by cliking anywere in the page to switch it on to span the submit button</h2>
+  <a class="button" onclick="fk()"></a>
+<div id =hidden>
+    <a class="button" onclick="fks()">submit </a>
+
+</div>
+  <div id="hidden2">
+<h3> here is your  secret stamp code </h3>
+  <p>B99LUGA83X72CAT91MZ6482Q</p>
+    </div>
+    
+<script>
+
+let found = false;
+let clicks = 0;
+
+let s = document.querySelector("body > .button");
+
+// Random position for the invisible switch
+
+function positionSwitch() {
+
+    let x = Math.random() * Math.max(0, window.innerWidth - 85);
+    let y = Math.random() * Math.max(0, window.innerHeight - 85);
+
+    s.style.left = x + "px";
+    s.style.top = y + "px";
+}
+
+positionSwitch();
+
+window.addEventListener("resize", positionSwitch);
+
+// Create a message automatically
+
+let m = document.createElement("p");
+
+m.id = "msg";
+m.textContent = "Where did I put that stupid switch?";
+
+document.body.appendChild(m);
+
+// Funny messages
+
+const messages = [
+    "Nope. That is a wall.",
+    "Congratulations! You clicked nothing.",
+    "The switch is not paying rent.",
+    "Wrong location, detective.",
+    "Beluga forgot where it was.",
+    "Have you tried looking with your eyes?",
+    "Nothing happened. Very impressive.",
+    "The switch is hiding from its responsibilities.",
+    "Error 404: Switch not found."
+];
+
+// Clicking the wrong place
+
+document.addEventListener("click", function(e) {
+
+    if (found) return;
+
+    if (e.target === s) return;
+
+    clicks++;
+
+    m.textContent =
+        messages[Math.floor(Math.random() * messages.length)]
+        + " | Clicks: " + clicks;
+
+    // Make the switch slightly visible after 15 clicks
+
+    if (clicks >= 15) {
+
+        s.style.opacity = "0.12";
+
+        m.textContent = "Fine. Here is a tiny hint.";
+
+    }
+});
+
+// When the player finds the switch
+
+function fk() {
+
+    found = true;
+
+    s.style.display = "none";
+
+    document.getElementById("hidden").style.display = "block";
+
+    m.textContent =
+        "You found the switch in " + (clicks + 1) +
+        " clicks. Electricity restored.";
+
+}
+
+// When the player clicks submit
+
+function fks() {
+
+    if (!found) return;
+
+    document.getElementById("hidden2").style.display = "block";
+
+    document.getElementById("hidden").style.display = "none";
+
+    m.textContent = "Certified electrician. Salary: Rs. 0.";
+
+}
+
+</script>
+
+
+
+</body>
+</html>
